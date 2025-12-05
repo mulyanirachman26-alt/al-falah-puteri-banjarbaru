@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pondok Pesantren Al Falah Puteri Banjarbaru</title>
+    <!-- Load Tailwind CSS dari CDN untuk styling yang modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons untuk ikon yang bersih -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Menggunakan font Inter untuk tampilan yang profesional */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc; /* Latar belakang abu-abu muda */
+        }
+        /* Warna kustom sesuai permintaan: #ADD8E6 (Light Blue) */
+        .bg-custom-blue {
+            background-color: #ADD8E6;
+        }
+        /* Warna biru gelap untuk teks kontras (Dark Blue) */
+        .text-custom-blue-dark {
+            color: #2c5282; 
+        }
+        .border-custom-blue {
+            border-color: #ADD8E6;
+        }
+
+        /* Styling untuk tombol filter Program Unggulan */
+        .program-btn {
+            @apply px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300 shadow-lg;
+        }
+        .program-btn.active {
+            @apply bg-custom-blue text-custom-blue-dark border-custom-blue ring-2 ring-custom-blue-dark shadow-xl;
+        }
+        .program-btn:not(.active) {
+            @apply bg-white text-gray-700 hover:bg-gray-100 border border-gray-300;
+        }
+        /* Style untuk header agar tetap terlihat jelas saat scrolling */
+        #header-nav {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header & Navigation (Fixed at Top) -->
+    <header id="header-nav" class="sticky top-0 z-50 shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <!-- Logo/Title Area -->
+                <img src="https://humasputri16-iplhx.wordpress.com/wp-content/uploads/2025/11/3340cbe9-efc5-48ad-8ac4-47f2a6dea8cd.jpg" alt="Logo Al Falah" class="h-10 w-10 rounded-full border-2 border-custom-blue-dark">
+                <a href="#" class="text-xl font-bold text-custom-blue-dark">Al Falah Puteri</a>
+            </div>
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#tentang" class="text-gray-600 hover:text-custom-blue-dark font-medium transition duration-150">Tentang Kami</a>
+                <a href="#program" class="text-gray-600 hover:text-custom-blue-dark font-medium transition duration-150">Program Unggulan</a>
+                <a href="#psb" class="text-red-600 hover:text-red-700 font-bold transition duration-150">Informasi PSB</a>
+                <a href="#kontak" class="text-gray-600 hover:text-custom-blue-dark font-medium transition duration-150">Kontak</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100">
+                <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Drawer (Hidden by default) -->
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-40 bg-white/95 backdrop-blur-sm pt-20">
+        <div class="flex flex-col space-y-4 p-6">
+            <a href="#tentang" class="text-lg font-semibold text-gray-700 hover:text-custom-blue-dark border-b pb-3" onclick="toggleMobileMenu()">Tentang Kami</a>
+            <a href="#program" class="text-lg font-semibold text-gray-700 hover:text-custom-blue-dark border-b pb-3" onclick="toggleMobileMenu()">Program Unggulan</a>
+            <a href="#psb" class="text-lg font-semibold text-red-600 border-b pb-3" onclick="toggleMobileMenu()">Informasi PSB</a>
+            <a href="#kontak" class="text-lg font-semibold text-gray-700 hover:text-custom-blue-dark pb-3" onclick="toggleMobileMenu()">Kontak</a>
+        </div>
+    </div>
+
+
+    <main class="max-w-7xl mx-auto">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="bg-custom-blue pt-16 pb-28 px-4 sm:px-6 lg:px-8 rounded-b-[4rem] shadow-2xl">
+            <div class="text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-custom-blue-dark mb-4 leading-snug">
+                    Pondok Pesantren Al Falah Puteri
+                </h1>
+                <p class="text-xl sm:text-2xl text-custom-blue-dark font-semibold max-w-3xl mx-auto mb-8">
+                    **Berilmu, Berakhlak, Berdaya, Siap Menghadapi Masa Depan.**
+                </p>
+                <!-- CTA Button -->
+                <a href="#psb" class="inline-block bg-white text-custom-blue-dark border-4 border-custom-blue-dark hover:bg-custom-blue-dark hover:text-white transition duration-300 font-extrabold py-3 px-10 rounded-full shadow-xl transform hover:scale-105 ring-4 ring-white">
+                    Daftar Santri Baru (PSB 2026/2027)
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 1: Tentang Kami -->
+        <section id="tentang" class="py-16 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+                
+                <!-- Kolom Visi & Misi -->
+                <div class="md:col-span-2">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-800 border-b-4 border-custom-blue pb-2 inline-block">Tentang Kami</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Pondok Pesantren Al-Falah Puteri, yang didirikan oleh Almarhum KH. Muhammad Sani (Guru Sani), telah berdiri kokoh sejak tahun 1975 sebagai mercusuar ilmu dan akhlak di Kalimantan Selatan. 
+                        Kami berlokasi strategis di Jl. A. Yani KM. 23 Landasan Ulin, Banjarbaru.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="bg-custom-blue/30 p-5 rounded-2xl shadow-inner border-l-4 border-custom-blue-dark">
+                            <h3 class="font-bold text-xl text-custom-blue-dark mb-2 flex items-center"><i data-lucide="eye" class="h-6 w-6 mr-2"></i> Visi</h3>
+                            <p class="text-gray-700">Penguasaan Ilmu Fardhu A’in dan Kifayah, mengakar di tengah masyarakat, berorientasi kepada Imtaq dan iptek menuju hidup mandiri.</p>
+                        </div>
+                        <div class="bg-custom-blue/30 p-5 rounded-2xl shadow-inner border-l-4 border-custom-blue-dark">
+                            <h3 class="font-bold text-xl text-custom-blue-dark mb-2 flex items-center"><i data-lucide="target" class="h-6 w-6 mr-2"></i> Misi</h3>
+                            <ul class="list-none text-gray-700 space-y-2">
+                                <li class="flex items-start"><span class="mr-2 text-custom-blue-dark font-extrabold">&bull;</span> Melaksanakan amanat aqidah ahlussunnah wal jama’ah melalui pengembangan pendidikan secara kuantitatif dan kualitatif.</li>
+                                <li class="flex items-start"><span class="mr-2 text-custom-blue-dark font-extrabold">&bull;</span> Memberdayakan kader perjuangan muslim yang berwawasan ahlussunnah wal jama’ah.</li>
+                                <li class="flex items-start"><span class="mr-2 text-custom-blue-dark font-extrabold">&bull;</span> Mengembangkan potensi kemanusiaan dengan segala dimensinya dalam rangka menciptakan SDM yang handal.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Kolom Pimpinan & Pendiri -->
+                <div class="bg-white p-6 rounded-xl shadow-2xl text-center border-t-8 border-custom-blue">
+                        <h3 class="text-xl font-bold mb-3 text-custom-blue-dark">Muassis (Pendiri)</h3>
+                        <!-- Placeholder for KH. Muhammad Sani -->
+                        <img src="https://bangkitmedia.com/wp-content/uploads/2020/04/kh-muhammad-sani-banjarbaru-kalimantan-1.jpg" alt="Foto KH. Muhammad Sani (Muassis Pondok Pesantren Al Falah Banjarbaru)" class="w-32 h-32 object-cover mx-auto rounded-full mb-3 shadow-md border-4 border-custom-blue-dark">
+                        <p class="text-md font-semibold text-gray-800">Almarhum KH. Muhammad Sani</p>
+                <div class="md:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-2xl text-center border-t-8 border-custom-blue">
+                        <h3 class="text-xl font-bold mb-3 text-custom-blue-dark">Pimpinan Pesantren</h3>
+                        <!-- Placeholder for KH. Mukhlis Kaspul Anwar, Lc. M.M. -->
+                        <img src="https://humasputri16-iplhx.wordpress.com/wp-content/uploads/2025/11/dsc0022-edited.jpg" alt="Foto Pimpinan Pondok Pesantren Al Falah Puteri KH. Mukhlis Kaspul Anwar, Lc. M.M." class="w-32 h-32 object-cover mx-auto rounded-full mb-3 shadow-md border-4 border-custom-blue-dark">
+                        <p class="text-md font-semibold text-gray-800">KH. Mukhlis Kaspul Anwar, Lc. M.M.</p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Program Unggulan -->
+        <section id="program" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-100/70">
+            <h2 class="text-4xl font-extrabold text-center mb-4 text-custom-blue-dark">Program Unggulan</h2>
+            <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">Kami menyelenggarakan program pendidikan terpadu untuk mencetak santriwati yang unggul dalam ilmu agama, keterampilan, dan siap menghadapi tantangan global.</p>
+            
+            <!-- Program Filters/Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" id="program-filters">
+                <button class="program-btn active" data-program="all">Semua Program (10)</button>
+                <button class="program-btn" data-program="agama">Ilmu Agama (6)</button>
+                <button class="program-btn" data-program="bahasa">Bahasa (2)</button>
+                <button class="program-btn" data-program="keterampilan">Keterampilan (2)</button>
+                <button class="program-btn" data-program="ekstra">Ekstrakurikuler (1)</button>
+            </div>
+
+            <!-- Program List (Cards) -->
+            <div id="program-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- 1. Program Darul Mutun -->
+                <div class="program-card p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-custom-blue" data-category="agama">
+                    <i data-lucide="book-open-text" class="h-8 w-8 text-custom-blue-dark mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">1. Program Darul Mutun</h3>
+                    <p class="text-gray-600 text-sm mb-4">Program menghafal ringkasan ilmu (matan) dan kitab ulama secara sistematis untuk mendalami ilmu agama.</p>
+                    <button onclick="toggleDetails(this)" class="text-custom-blue-dark font-semibold text-sm hover:underline">Lihat Detail...</button>
+                    <div class="program-details hidden mt-4 text-sm text-gray-700 space-y-2 bg-gray-50 p-3 rounded-lg border">
+                        <p><strong>Materi Dipelajari:</strong> Ilmu Nahwu, Ilmu Shorof, Ilmu Fiqih Syafi'i.</p>
+                        <p><strong>Materi Hafalan:</strong> Matan Jurumiyah, Matan Nadzom Maqsud, Matan Nadzom Az Zubad, Matan Nadzom Alfiyah.</p>
+                        <p><strong>Hasil:</strong> Memahami dasar-dasar Ilmu Alat serta Ilmu Fiqih Syafiiyah.</p>
+                    </div>
+                </div>
+                
+                <!-- 2. Program Tahfizh Al Qur'an -->
+                <div class="program-card p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-custom-blue" data-category="agama">
+                    <i data-lucide="mosque" class="h-8 w-8 text-custom-blue-dark mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">2. Program Tahfizh Al Qur'an</h3>
+                    <p class="text-gray-600 text-sm mb-4">Mencetak santriwati berkarakter Qur'ani, disiplin, tekun, dan bertanggung jawab melalui hafalan Al-Qur'an.</p>
+                    <button onclick="toggleDetails(this)" class="text-custom-blue-dark font-semibold text-sm hover:underline">Lihat Detail...</button>
+                    <div class="program-details hidden mt-4 text-sm text-gray-700 space-y-2 bg-gray-50 p-3 rounded-lg border">
+                        <p><strong>Hafalan Wajib:</strong> Surah As-Sajadah, Yasin, Al-Waqiah, Al-Mulk, Al-Insan.</p>
+                        <p><strong>Target Peserta Baru:</strong> Dimulai dari Juz 29, 28, 27, dst.</p>
+                        <p><strong>Hasil:</strong> Mampu Melantunkan hafalan dengan lancar dan baik.</p>
+                    </div>
+                </div>
+
+                <!-- 3. Program Bahasa Arab -->
+                <div class="program-card p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-custom-blue" data-category="bahasa">
+                    <i data-lucide="message-square-text" class="h-8 w-8 text-custom-blue-dark mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">3. Program Bahasa Arab</h3>
+                    <p class="text-gray-600 text-sm mb-4">Menguasai 4 keterampilan dasar dan fondasi bahasa Arab.</p>
+                    <button onclick="toggleDetails(this)" class="text-custom-blue-dark font-semibold text-sm hover:underline">Lihat Detail...</button>
+                    <div class="program-details hidden mt-4 text-sm text-gray-700 space-y-2 bg-gray-50 p-3 rounded-lg border">
+                        <p><strong>4 Keterampilan:</strong> Qira’ah (Membaca), Kitabah (Menulis), Istima’ (Menyimak), Muhadatsah (Berbicara).</p>
+                        <p><strong>Kegiatan Utama:</strong> Taqdim, Pidato, Muhadatsah Yaumiyyah, Tashihul Lughoh.</p>
+                        <p><strong>Hasil:</strong> Meningkatkan kemampuan 4 keterampilan berbahasa Arab.</p>
+                    </div>
+                </div>
+
+                <!-- 4. Program Darul Hadits -->
+                <div class="program-card p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-custom-blue" data-category="agama">
+                    <i data-lucide="scroll-text" class="h-8 w-8 text-custom-blue-dark mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">4. Program Darul Hadits</h3>
+                    <p class="text-gray-600 text-sm mb-4">Fokus pada pengkajian, penghafalan, dan pemahaman Hadis Nabi Muhammad ﷺ.</p>
+                    <button onclick="toggleDetails(this)" class="text-custom-blue-dark font-semibold text-sm hover:underline">Lihat Detail...</button>
+                    <div class="program-details hidden mt-4 text-sm text-gray-700 space-y-2 bg-gray-50 p-3 rounded-lg border">
+                        <p><strong>Kegiatan Wajib:</strong> Menghapal & Menyetorkan Hadits, Pembelajaran Materi Hadits.</p>
+                        <p><strong>Materi:</strong> Hadits Arba’in Nabawiyyah, Bulughul Maram, Riyadus Shalihin, Maqra’ (500 Hadits).</p>
+                        <p><strong>Hasil:</strong> Menjaga hapalan Hadits dan mengamalkannya dalam kehidupan sehari-hari.</p>
+                    </div>
+                </div>
+
+                <!-- 5. Program SAKAFA -->
+                <div class="program-card p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-custom-blue" data-category="keterampilan">
+                    <i data-lucide="palette" class="h-8 w-8 text-custom-blue-dark mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">5. Program SAKAFA (Kaligrafi)</h3>
+                    <p class="text-gray-600 text-sm mb-4">Memadukan pembelajaran kaidah kaligrafi yang indah dan seni melukis yang menawan.</p>
+                    <button onclick="toggleDetails(this)" class="text-custom-blue-dark font-semibold text-sm hover:underline">Lihat Detail...</button>
+                    <div class="program-details hidden mt-4 text-sm text-gray-700 space-y-2 bg-gray-50 p-3 rounded-lg border">
+                        <p><strong>Kegiatan Wajib:</strong> Praktik Menulis dan Membuat Kaligrafi, Pembelajaran Teori.</p>
+                        <p><strong>Materi:</strong> Jenis-jenis Kaidah Khat (Naskah, Mushaf, Dekorasi, Kontemporer).</p>
+                        <p><strong>Hasil:</strong> Mampu menciptakan karya kaligrafi dan lukisan yang memiliki nilai estetika tinggi.</p>
+                    </div>
+                </div>
+
+                <!-- 6. Program Darul Kutub -->
+                <div class="program-card p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-custom-blue" data-category="agama">
+                    <i data-lucide="graduation-cap" class="h-8 w-8 text-custom-blue-dark mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">6. Program Darul Kutub</h3>
+                    <p class="text-gray-600 text-sm mb-4">Program lanjutan yang berfokus dalam mempelajari kitab kuning secara mendalam.</p>
+                    <button onclick="toggleDetails(this)" class="text-custom-blue-dark font-semibold text-sm hover:underline">Lihat Detail...</button>
+                    <div class="program-details hidden mt-4 text-sm text-gray-700 space-y-2 bg-gray-50 p-3 rounded-lg border">
+                        <p><strong>Kitab Dipelajari:</strong> Tafsir As-Showi, Safinatun Najah (Fiqih), Syarqul Waraqat (Ushul Fiqih), Syarah Al-Kawakib (Nahwu), Nurul Yaqin (Tarikh Islam), Talimul Muta’allim (Akhlak).</p>
+                        <p><strong>Hasil:</strong> Menguasai dan memahami materi kitab kuning yang dipelajari.</p>
+                    </div>
+                </div>
+
+                <!-- 7. Program Amtsilati -->
+                <div class="program-card p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-custom-blue" data-category="agama">
+                    <i data-lucide="lamp-desk" class="h-8 w-8 text-custom-blue-dark mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">7. Program Amtsilati</h3>
+                    <p class="text-gray-600 text-sm mb-4">Metode cepat membaca kitab kuning dalam satu tahun (Ilmu Nahwu dan Shorof).</p>
+                    <button onclick="toggleDetails(this)" class="text-custom-blue-dark font-semibold text-sm hover:underline">Lihat Detail...</button>
+                    <div class="program-details hidden mt-4 text-sm text-gray-700 space-y-2 bg-gray-50 p-3 rounded-lg border">
+                        <p><strong>Kegiatan Wajib:</strong> Pembelajaran Kitab Amtsilati, Setoran Hafalan, Praktek Membaca Kitab Kuning.</p>
+                        <p><strong>Hasil:</strong> Memahami ilmu-ilmu dasar Nahwu dan Shorof, dan pandai membaca kitab kuning.</p>
+                    </div>
+                </div>
+                
+                <!-- 8. Program Bahasa Inggris -->
+                <div class="program-card p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-custom-blue" data-category="bahasa">
+                    <i data-lucide="globe" class="h-8 w-8 text-custom-blue-dark mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">8. Program Bahasa Inggris</h3>
+                    <p class="text-gray-600 text-sm mb-4">Meningkatkan kemampuan berkomunikasi lisan dan tertulis untuk peluang global.</p>
+                    <button onclick="toggleDetails(this)" class="text-custom-blue-dark font-semibold text-sm hover:underline">Lihat Detail...</button>
+                    <div class="program-details hidden mt-4 text-sm text-gray-700 space-y-2 bg-gray-50 p-3 rounded-lg border">
+                        <p><strong>Materi:</strong> Grammar, Pronunciation, Speaking, Listening, Reading.</p>
+                        <p><strong>Kegiatan Tambahan:</strong> Speech Contest, Debat Bahasa Inggris, Morning Conversation.</p>
+                        <p><strong>Hasil:</strong> Meningkatkan kepercayaan diri dalam berbicara dan menulis Bahasa Inggris.</p>
+                    </div>
+                </div>
+
+                <!-- 9. Keterampilan Menjahit, Bordir, Buket & Make Up -->
+                <div class="program-card p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-custom-blue" data-category="keterampilan">
+                    <i data-lucide="scissors" class="h-8 w-8 text-custom-blue-dark mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">9. Keterampilan Usaha Mandiri</h3>
+                    <p class="text-gray-600 text-sm mb-4">Membekali santri dengan kemampuan dasar usaha di bidang tata busana dan kecantikan syariah.</p>
+                    <button onclick="toggleDetails(this)" class="text-custom-blue-dark font-semibold text-sm hover:underline">Lihat Detail...</button>
+                    <div class="program-details hidden mt-4 text-sm text-gray-700 space-y-2 bg-gray-50 p-3 rounded-lg border">
+                        <p><strong>Materi:</strong> Pola Dasar Gamis/Rok, Permak Pakaian, Bordir Komputer, Membuat Buket Bunga, Make-up Glamor & Wisuda.</p>
+                        <p><strong>Hasil:</strong> Mampu Membuat Tata Busana Tingkat Dasar, Bordir Komputer, Tata Rias Glamor dan Wisuda.</p>
+                    </div>
+                </div>
+
+                <!-- 10. Program Tahsin Tilawati -->
+                <div class="program-card p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-custom-blue" data-category="agama">
+                    <i data-lucide="ear" class="h-8 w-8 text-custom-blue-dark mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">10. Program Tahsin Tilawati</h3>
+                    <p class="text-gray-600 text-sm mb-4">Pembinaan kemampuan membaca Al-Qur’an menggunakan metode Tilawati, sesuai kaidah tajwid.</p>
+                    <button onclick="toggleDetails(this)" class="text-custom-blue-dark font-semibold text-sm hover:underline">Lihat Detail...</button>
+                    <div class="program-details hidden mt-4 text-sm text-gray-700 space-y-2 bg-gray-50 p-3 rounded-lg border">
+                        <p><strong>Kegiatan:</strong> Latihan makhraj dan sifatul huruf, Evaluasi per jilid, Ujian kenaikan/kelulusan.</p>
+                        <p><strong>Hasil:</strong> Peserta mampu membaca Al-Qur’an dengan benar, sesuai makhraj dan hukum tajwid dasar–lanjutan.</p>
+                    </div>
+                </div>
+                
+                <!-- Ekstrakurikuler (Spanning all columns) -->
+                <div class="program-card p-6 bg-custom-blue/50 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 col-span-full border-l-8 border-custom-blue-dark" data-category="ekstra">
+                    <i data-lucide="megaphone" class="h-8 w-8 text-custom-blue-dark mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Kegiatan Ekstrakurikuler</h3>
+                    <p class="text-gray-700 text-base">Pramuka, Paskibra, PMR, Muhadhorah (Latihan Pidato/Dakwah), dan Seni Tilawah.</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Section 3: Informasi PSB (Highlight Merah) -->
+        <section id="psb" class="py-16 px-4 sm:px-6 lg:px-8">
+            <div class="bg-red-50 p-6 sm:p-10 rounded-2xl shadow-2xl border-l-8 border-red-600">
+                <h2 class="text-4xl font-extrabold text-red-700 mb-6 text-center">Pendaftaran Santriwati Baru (PSB) 2026/2027</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-center mb-10">
+                    <div class="p-4 bg-white rounded-lg shadow-md ring-1 ring-red-200">
+                        <i data-lucide="calendar" class="h-8 w-8 text-red-500 mx-auto mb-2"></i>
+                        <p class="font-bold text-red-600">PENDAFTARAN</p>
+                        <p class="text-gray-700 text-sm">5 Januari s/d 3 Februari 2026</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg shadow-md ring-1 ring-red-200">
+                        <i data-lucide="check-square" class="h-8 w-8 text-red-500 mx-auto mb-2"></i>
+                        <p class="font-bold text-red-600">TES CALON SANTRI</p>
+                        <p class="text-gray-700 text-sm">7 Februari s/d 10 Februari 2026</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg shadow-md ring-1 ring-red-200">
+                        <i data-lucide="printer" class="h-8 w-8 text-red-500 mx-auto mb-2"></i>
+                        <p class="font-bold text-red-600">PENGUMUMAN</p>
+                        <p class="text-gray-700 text-sm">Ahad, 15 Februari 2026</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg shadow-md ring-1 ring-red-200">
+                        <i data-lucide="receipt-text" class="h-8 w-8 text-red-500 mx-auto mb-2"></i>
+                        <p class="font-bold text-red-600">DAFTAR ULANG</p>
+                        <p class="text-gray-700 text-sm">18 s/d 21 April 2026</p>
+                    </div>
+                </div>
+
+                <div class="text-center mb-10">
+                    <h3 class="text-2xl font-bold text-custom-blue-dark mb-4 border-b-2 border-custom-blue pb-1 inline-block">Persyaratan Beasiswa (Kuata Terbatas)</h3>
+                    <ul class="list-none space-y-2 text-gray-700 text-lg max-w-lg mx-auto bg-white p-4 rounded-lg shadow-inner">
+                        <li class="font-extrabold text-red-600 text-xl">KUOTA TERBATAS 20 SANTRI</li>
+                        <li>Khusus Lulusan SD/MI</li>
+                        <li>Hafal Al-Qur'an ATAU Ranking Kelas 5-6</li>
+                    </ul>
+                </div>
+
+                <!-- PSB CTA Link -->
+                <div class="text-center">
+                    <p class="text-gray-600 mb-4 font-semibold">Jangan Lewatkan Kesempatan Ini! Daftar Sekarang:</p>
+                    <a href="https://psb-puteri.alfalahbjb.id/" target="_blank" class="inline-flex items-center justify-center bg-red-600 text-white font-bold py-4 px-10 rounded-full shadow-xl hover:bg-red-700 transition duration-300 transform hover:scale-105 ring-4 ring-red-200">
+                        <i data-lucide="external-link" class="h-5 w-5 mr-3"></i>
+                        Kunjungi Website Pendaftaran Resmi
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Kontak & Media Sosial -->
+        <section id="kontak" class="py-16 px-4 sm:px-6 lg:px-8 bg-custom-blue/50 rounded-t-3xl shadow-xl">
+            <h2 class="text-4xl font-extrabold text-center mb-10 text-custom-blue-dark">Hubungi Kami</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Kontak Panitia -->
+                <div class="bg-white p-6 rounded-xl shadow-xl border-l-8 border-custom-blue-dark">
+                    <h3 class="text-2xl font-bold mb-4 text-custom-blue-dark border-b pb-2">Kontak Panitia PSB</h3>
+                    <p class="text-sm text-gray-500 mb-4">Klik nomor untuk chat via WhatsApp</p>
+                    <div class="space-y-4 text-lg">
+                        <div class="flex items-center">
+                            <i data-lucide="user-plus" class="h-6 w-6 text-custom-blue-dark mr-3"></i>
+                            <span>Ustadzah Mariyam: <a href="https://wa.me/6285166662191" target="_blank" class="text-gray-700 hover:text-custom-blue-dark hover:underline font-medium">0851 6666 2191</a></span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="user-plus" class="h-6 w-6 text-custom-blue-dark mr-3"></i>
+                            <span>Ustadzah Salamiah, S.Pd.I: <a href="https://wa.me/6285166662192" target="_blank" class="text-gray-700 hover:text-custom-blue-dark hover:underline font-medium">0851 6666 2192</a></span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="user-plus" class="h-6 w-6 text-custom-blue-dark mr-3"></i>
+                            <span>Ustadzah Supini, S.Pd.I: <a href="https://wa.me/6285166662193" target="_blank" class="text-gray-700 hover:text-custom-blue-dark hover:underline font-medium">0851 6666 2193</a></span>
+                        </div>
+                        <div class="border-t pt-4 mt-4">
+                            <h4 class="font-bold text-custom-blue-dark flex items-center mb-2">
+                                <i data-lucide="check-circle" class="h-5 w-5 mr-2"></i> Nomor Konfirmasi Pembayaran
+                            </h4>
+                            <span class="ml-1 text-base text-gray-700">Ustadzah Hadijatunnisa Shalihah, S.Pd: <a href="https://wa.me/6285166662193" target="_blank" class="text-gray-700 hover:text-custom-blue-dark hover:underline font-medium">0851 6666 2193</a></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Media Sosial -->
+                <div class="bg-white p-6 rounded-xl shadow-xl border-l-8 border-custom-blue-dark">
+                    <h3 class="text-2xl font-bold mb-4 text-custom-blue-dark border-b pb-2">Ikuti Kami</h3>
+                    <p class="text-sm text-gray-500 mb-4">Dapatkan informasi terbaru dari kegiatan kami.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/ponpes_alfalah_puteri/" target="_blank" class="inline-flex items-center bg-pink-100 text-pink-700 p-3 rounded-full hover:bg-pink-200 transition duration-150 shadow-md font-semibold">
+                            <i data-lucide="instagram" class="h-6 w-6 mr-2"></i> Instagram
+                        </a>
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/ponpesalfalah.puteri.1" target="_blank" class="inline-flex items-center bg-blue-100 text-blue-700 p-3 rounded-full hover:bg-blue-200 transition duration-150 shadow-md font-semibold">
+                            <i data-lucide="facebook" class="h-6 w-6 mr-2"></i> Facebook
+                        </a>
+                        <!-- Youtube -->
+                        <a href="https://www.youtube.com/@ponpesalfalahputri7948" target="_blank" class="inline-flex items-center bg-red-100 text-red-700 p-3 rounded-full hover:bg-red-200 transition duration-150 shadow-md font-semibold">
+                            <i data-lucide="youtube" class="h-6 w-6 mr-2"></i> Youtube
+                        </a>
+                        <!-- Tiktok (Menggunakan SVG placeholder karena Lucide tidak memiliki ikon TikTok) -->
+                        <a href="https://www.tiktok.com/@ponpes_alfalahputri" target="_blank" class="inline-flex items-center bg-black/10 text-gray-800 p-3 rounded-full hover:bg-gray-200 transition duration-150 shadow-md font-semibold">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c6.627 0 12-5.373 12-12S18.627 0 12 0zm-2.182 17.653V7.632h-1.55v9.808c-1.396 0-2.528-1.132-2.528-2.528s1.132-2.528 2.528-2.528c1.397 0 2.528 1.132 2.528 2.528 0 1.396-1.131 2.528-2.528 2.528zm6.545 0V7.632h-1.55v9.808c-1.396 0-2.528-1.132-2.528-2.528s1.132-2.528 2.528-2.528c1.396 0 2.528 1.132 2.528 2.528 0 1.396-1.131 2.528-2.528 2.528z" style="fill:#1d1d1d;"/><path d="M14.773 8.35v1.55h.773V7.632h-1.545z" style="fill:#ffffff;"/><path d="M9.818 8.35v1.55h.773V7.632h-1.545z" style="fill:#ffffff;"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c6.627 0 12-5.373 12-12S18.627 0 12 0zm-2.182 17.653V7.632h-1.55v9.808c-1.396 0-2.528-1.132-2.528-2.528s1.132-2.528 2.528-2.528c1.397 0 2.528 1.132 2.528 2.528 0 1.396-1.131 2.528-2.528 2.528zm6.545 0V7.632h-1.55v9.808c-1.396 0-2.528-1.132-2.528-2.528s1.132-2.528 2.528-2.528c1.396 0 2.528 1.132 2.528 2.528 0 1.396-1.131 2.528-2.528 2.528z" style="fill:#1d1d1d;"/></svg>
+                            Tiktok
+                        </a>
+                        <!-- WhatsApp Channel -->
+                        <a href="https://whatsapp.com/channel/0029VaipescH5JLxCjwHf644" target="_blank" class="inline-flex items-center bg-green-100 text-green-700 p-3 rounded-full hover:bg-green-200 transition duration-150 shadow-md font-semibold">
+                            <i data-lucide="message-square" class="h-6 w-6 mr-2"></i> Saluran WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-custom-blue-dark text-white py-8 mt-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center space-x-4 mb-3">
+                <a href="#tentang" class="text-sm hover:text-custom-blue transition">Tentang</a>
+                <span class="text-sm">|</span>
+                <a href="#program" class="text-sm hover:text-custom-blue transition">Program</a>
+                <span class="text-sm">|</span>
+                <a href="#psb" class="text-sm hover:text-custom-blue transition">PSB</a>
+            </div>
+            <p class="text-sm">&copy; 2024 Pondok Pesantren Al Falah Puteri Banjarbaru. Hak Cipta Dilindungi.</p>
+            <p class="text-xs mt-1">Jl. A. Yani KM. 23 Landasan Ulin, Banjarbaru, Kalimantan Selatan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inisialisasi Lucide icons
+        lucide.createIcons();
+
+        // --- Logika Tombol Menu Mobile ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            const iconElement = mobileMenuBtn.querySelector('i');
+            // Ganti ikon menu menjadi close (x) dan sebaliknya
+            if (mobileMenu.classList.contains('hidden')) {
+                iconElement.setAttribute('data-lucide', 'menu');
+            } else {
+                iconElement.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons(); // Re-render ikon
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+
+        // --- Logika Tampilkan/Sembunyikan Detail Program ---
+        function toggleDetails(button) {
+            const details = button.nextElementSibling;
+            
+            if (details.classList.contains('hidden')) {
+                details.classList.remove('hidden');
+                button.textContent = 'Sembunyikan Detail...';
+            } else {
+                details.classList.add('hidden');
+                button.textContent = 'Lihat Detail...';
+            }
+        }
+
+        // --- Logika Filter Program Unggulan ---
+        document.getElementById('program-filters').addEventListener('click', function(event) {
+            const target = event.target;
+            // Pastikan yang diklik adalah tombol filter
+            if (target.classList.contains('program-btn')) {
+                const category = target.getAttribute('data-program');
+                const buttons = document.querySelectorAll('.program-btn');
+                const cards = document.querySelectorAll('.program-card');
+
+                // 1. Update status tombol aktif
+                buttons.forEach(btn => btn.classList.remove('active'));
+                target.classList.add('active');
+
+                // 2. Filter kartu program
+                cards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (category === 'all' || cardCategory === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+        });
+        
+        // Atur filter default ke "Semua Program" saat pertama kali load
+        window.addEventListener('load', () => {
+             document.querySelector('.program-btn[data-program="all"]').click();
+        });
+    </script>
+
+</body>
+</html>
